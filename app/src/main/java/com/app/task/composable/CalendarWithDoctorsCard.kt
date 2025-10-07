@@ -113,7 +113,6 @@ fun CalendarWithDoctorsCard(
                     val isSelected = doctor == selectedDoctor
 
                     Card(
-                        shape = RoundedCornerShape(15.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = if (isSelected) colorResource(
                                 R.color.selected_dr
@@ -121,6 +120,7 @@ fun CalendarWithDoctorsCard(
                         ),
                         modifier = Modifier
                             .width(120.dp)
+                            .clip(RoundedCornerShape(15.dp))
                             .clickable { selectedDoctor = doctor }
                     ) {
                         Column(

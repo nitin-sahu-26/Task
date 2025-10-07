@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +34,7 @@ fun BottomNavBar(
         R.drawable.ic_profile
     )
 
-    androidx.compose.material3.Surface(
+    Surface(
         tonalElevation = 8.dp, color = Color.White, shadowElevation = 8.dp
     ) {
         Row(
@@ -43,15 +46,15 @@ fun BottomNavBar(
         ) {
             items.forEachIndexed { index, item ->
                 if (index == 2) {
-                    androidx.compose.material3.Surface(
+                    Surface(
                         shape = RoundedCornerShape(50),
                         color = colorResource(id = R.color.black),
                         modifier = Modifier.size(56.dp)
                     ) {
-                        androidx.compose.material3.IconButton(
+                        IconButton(
                             onClick = { onTabSelected(index) }, modifier = Modifier.fillMaxSize()
                         ) {
-                            androidx.compose.material3.Icon(
+                            Icon(
                                 painter = painterResource(id = icons[index]),
                                 contentDescription = item,
                                 tint = Color.White
@@ -64,7 +67,7 @@ fun BottomNavBar(
                         modifier = Modifier
                             .clickable { onTabSelected(index) }
                             .padding(horizontal = 8.dp)) {
-                        androidx.compose.material3.Icon(
+                        Icon(
                             painter = painterResource(id = icons[index]),
                             contentDescription = item,
                             tint = if (selectedTab == index) colorResource(id = R.color.selected) else Color.Gray,
